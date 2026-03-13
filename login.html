@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – Admission Portal 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #2563eb;
+            filter: blur(100px);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+            animation: move 10s infinite alternate;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #1e3a8a;
+            filter: blur(120px);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            z-index: -1;
+            animation: move 15s infinite alternate-reverse;
+        }
+
+        @keyframes move {
+            from { transform: translate(0, 0); }
+            to { transform: translate(50px, 50px); }
+        }
+
+        .login-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        /* TABS */
+        .login-tabs {
+            display: flex;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 0.6rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.4) !important;
+            border: 1px solid var(--glass-border) !important;
+            border-radius: 12px !important;
+            padding: 0.875rem 1rem !important;
+            color: #fff !important;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6 !important;
+            background: rgba(15, 23, 42, 0.6) !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .footer-link {
+            margin-top: 2rem;
+            font-size: 0.875rem;
+        }
+
+        .footer-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+
+        [data-role-content] {
+            display: none;
+        }
+        [data-role-content].active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="login-icon">🔐</div>
+        <h1>Portal Login</h1>
+        <p>Select your role to continue</p>
+
+        <div class="login-tabs">
+            <button class="tab-btn active" data-tab="staff">Staff Login</button>
+            <button class="tab-btn" data-tab="admin">Admin Login</button>
+        </div>
+
+        <div id="staff-fields" data-role-content class="active">
+            <div class="form-group">
+                <label class="form-label">User ID / Staff ID</label>
+                <input type="text" id="login-id" class="form-control" placeholder="Enter ID" autocomplete="username">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="login-pw" class="form-control" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button class="btn-login" id="submit-login">
+            <span>🔓</span> Sign In
+        </button>
+
+        <div class="footer-link">
+            <a href="index.html">← Back to Portal</a>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        let currentRole = 'staff';
+
+        // Tab Switching Logic
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentRole = btn.getAttribute('data-tab');
+                
+                const staffFields = document.getElementById('staff-fields');
+                if (currentRole === 'admin') {
+                    staffFields.classList.remove('active');
+                } else {
+                    staffFields.classList.add('active');
+                }
+            });
+        });
+
+        document.getElementById('submit-login').addEventListener('click', async () => {
+            const id = document.getElementById('login-id').value;
+            const pw = document.getElementById('login-pw').value;
+            const btn = document.getElementById('submit-login');
+            
+            if (currentRole === 'staff' && (!id || !pw)) {
+                alert('Please enter both ID and Password');
+                return;
+            }
+            if (currentRole === 'admin' && !pw) {
+                alert('Please enter your admin password');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span> Signing In...';
+            
+            try {
+                let success = false;
+                if (currentRole === 'admin') {
+                    success = await auth.adminLogin(pw);
+                } else {
+                    success = await auth.login(id, pw);
+                }
+
+                if (success) {
+                    window.location.href = 'admin.html';
+                }
+            } catch (err) {
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>🔓</span> Sign In';
+            }
+        });
+
+        // Enter key support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('submit-login').click();
+        });
+    </script>
+</body>
+
+</html>
